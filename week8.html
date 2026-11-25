@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Week 8 Reflection — Jack Yao's Website</title>
+<meta name="description" content="Jack Yao's Week 8 reflection on listening in the Roger Stevens café and drawing a group sound map." />
+<script src="theme.js?v=20261113-1"></script>
+<link href="style.css?v=20261113-1" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-content">
+    <a class="logo-link" href="index.html" aria-label="Home">
+      <img class="site-logo" src="images/Logo.png" alt="Jack Yao logo" width="56" height="56" />
+    </a>
+    <h1>Jack Yao ‘s Website</h1>
+    <div class="header-actions">
+      <select class="theme-select" id="theme-select" aria-label="Color theme: Auto follows your device" title="Color theme">
+        <option value="system">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+    </div>
+  </div>
+  <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="reflections.html" aria-current="page">Weekly Reflections</a>
+    <a href="photography.html">Photography</a>
+  </nav>
+</header>
+<main>
+  <p><a href="reflections.html">← Back to Weekly Reflections</a></p>
+  <article>
+    <h2>Week 8 Reflection — Drawing the Sounds of the Café</h2>
+    <p>In this week’s workshop, we explored the Roger Stevens building through sound, smell and touch, then made a sensory map of our route. It was the café that made me want to focus on sound. I could hear music, the coffee machine, people talking and students turning pages. The pages stood out to me. If someone had asked me beforehand what a café sounded like, I would probably have mentioned the machine and the conversations. I doubt I would have thought of someone quietly reading nearby.</p>
+
+    <p>My job was to record the sounds we heard along the way. As a group, we used colours and symbols to help someone follow our route and pick out the different sounds. My favourite detail is the coffee cup. We drew an open book and musical notes inside it, bringing together two sounds I heard in the same place. In the café, hearing a page turn drew my attention to someone reading. On the website, that happens the other way round. The reader sees the book first and has to imagine the sound.</p>
+
+    <div class="reflection-screenshots reflection-screenshots--wide">
+      <figure>
+        <a class="photo-link" href="images/week8/roger-stevens-sound-map.jpg" aria-label="View the full-size sound map">
+          <img src="images/week8/roger-stevens-sound-map.jpg" alt="Hand-drawn route winding across the page in coloured dots and arrows, with a book and musical notes inside a coffee cup." />
+        </a>
+        <figcaption>Our group’s hand-drawn sound map of Roger Stevens. The book and musical notes inside the coffee cup represent turning pages and background music.</figcaption>
+      </figure>
+    </div>
+
+    <p>Looking at the finished map, I realised how much easier it is to read when you have walked the route yourself. The book immediately brings back the sound of turning pages for me. To someone seeing it for the first time, it might simply mean that people read there. The curved lines help a reader follow the route, but it is hard to tell where I stood with the recorder or which direction a sound came from. A recording could let someone hear what a symbol refers to. For smell or touch, even with a photograph and a description, they would still have to draw on their own experience to imagine the sensation.</p>
+
+    <p>D’Ignazio and Klein (2020, p.123) ask readers to consider the assumptions behind the categories they use. Looking back, the question we kept answering as we drew was “What kind of sound did we hear?” We gave different sounds their own symbols. We gave less thought to marking “Where was I standing when I heard it?” That helps explain why the map tells a reader more about the sounds we noticed than about what it felt like to stand there and listen. If I did this again, I would start with the café, mark where I stood and pair that spot with a short recording. I’d like to ask a friend who missed the workshop to look at the map and listen. Would they pick out the turning pages before I explained the book inside the cup?</p>
+  </article>
+</main>
+<footer class="site-footer">
+  <span>Styles adapted from Future Imperfect by <a href="https://html5up.net">HTML5 UP</a>, used under the <a href="https://html5up.net/license">Creative Commons Attribution 3.0 license</a>.</span>
+</footer>
+<script>
+  const header = document.querySelector('.site-header');
+  const menuButton = document.querySelector('.menu-toggle');
+  const navigation = document.querySelector('.site-nav');
+
+  function setMenuOpen(open) {
+    header.classList.toggle('menu-open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+  }
+
+  menuButton.addEventListener('click', function () {
+    setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+  });
+
+  navigation.addEventListener('click', function (event) {
+    if (event.target.closest('a')) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
+
+  document.addEventListener('click', function (event) {
+    if (!header.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+
+  window.matchMedia('(max-width: 768px)').addEventListener('change', function () {
+    setMenuOpen(false);
+  });
+</script>
+</body>
+</html>
