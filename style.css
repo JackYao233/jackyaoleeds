@@ -4041,6 +4041,10 @@ img {
   max-height: 360px;
 }
 
+.reflection-screenshots--comparison img {
+  max-height: 360px;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
