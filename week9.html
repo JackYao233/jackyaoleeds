@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Week 9 Reflection — Jack Yao's Website</title>
+<meta name="description" content="Jack Yao’s Week 9 reflection on building a plant and body switch, adjusting material connections, and trusting bodily sensations and technological feedback." />
+<script src="theme.js?v=20261113-1"></script>
+<link href="style.css?v=20261113-1" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-content">
+    <a class="logo-link" href="index.html" aria-label="Home">
+      <img class="site-logo" src="images/Logo.png" alt="Jack Yao logo" width="56" height="56" />
+    </a>
+    <h1>Jack Yao ‘s Website</h1>
+    <div class="header-actions">
+      <select class="theme-select" id="theme-select" aria-label="Color theme: Auto follows your device" title="Color theme">
+        <option value="system">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+    </div>
+  </div>
+  <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="reflections.html" aria-current="page">Weekly Reflections</a>
+    <a href="photography.html">Photography</a>
+  </nav>
+</header>
+<main>
+  <p><a href="reflections.html">← Back to Weekly Reflections</a></p>
+  <article>
+    <h2>Week 9 Reflection — Plants, Bodies and a “Simple” Switch</h2>
+    <p>In this week’s workshop, I tried to make a “simple” switch that brought the body and a plant into interaction. I was responsible for building the whole circuit. I placed aluminium foil along the leaf veins and connected two crocodile clips, hoping to make the LED light up. At first, I thought that connecting the circuit would be enough, but the task was harder than I expected. The most difficult part was finding a way to involve the plant, rather than simply placing it beside the device.</p>
+
+    <p>Sometimes I thought I had made contact properly, but the LED did not light up. I then changed the size of the foil and made it fit more closely against the leaf. Eventually, the light came on. However, I did not test these changes separately, so I cannot be sure which adjustment solved the problem. The light coming on also did not tell me exactly where the current travelled, or whether it passed through the plant tissue. This experience showed me that making a connection involved more than putting components together. I also had to keep adjusting how they touched.</p>
+
+    <div class="reflection-screenshots reflection-screenshots--single">
+      <figure>
+        <a class="photo-link" href="images/week9/plant-switch.jpg" aria-label="Enlarge the photograph of the plant switch connections">
+          <img src="images/week9/plant-switch.jpg" alt="A leaf on a desk with two pieces of aluminium foil held by green and white crocodile clips, with wires leading to the other circuit components." loading="lazy" style="max-height: 360px;" />
+        </a>
+        <figcaption>The plant switch I built during the workshop. Crocodile clips connect the foil, which I adjusted to fit against the leaf. Select the photograph to enlarge it.</figcaption>
+      </figure>
+    </div>
+
+    <p>At the time, I thought the leaf was no longer alive, so I paid little attention to the plant itself. I mainly saw it as a material supporting the foil at the two ends of the connection. Looking back, this was an assumption I had made, rather than something I had checked. It also shaped my attention. When the light did not come on, I focused on adjusting the circuit. Once it lit up, I felt that I had succeeded. I rarely stopped to observe the condition of the leaf or consider what my actions might mean for it.</p>
+
+    <p>Yet the plant was not just a background object that I could ignore. I needed to place the foil along the leaf veins and adjust how closely it fitted against the leaf. Its shape affected what I did. Although I built the circuit, I did not have complete control over the result. In this sense, I see the plant as a participant in the interaction. Its characteristics influenced how I connected the materials and carried out the task. This does not mean that the plant consciously decided whether the light should come on. It means that I could not design the switch without taking its particular features into account.</p>
+
+    <p>This also helped me think about the relationship between my body and the device’s feedback. Feeling that I had made contact did not necessarily mean the LED would light up. To get the feedback I expected, I had to adjust the conditions of contact. I still trust my bodily sensations more, because technological feedback may not fully reflect what is happening. However, while my body can tell me that I have touched something, that feeling alone cannot tell me whether the circuit is complete. When the light and my sensations disagree, I need to check the connections and materials, rather than immediately dismissing either one.</p>
+
+    <p>At the end of the workshop, the tutor asked us to imagine a switch from the plant’s perspective. My initial idea was a switch that responded to the plant’s own electrical activity and lit up during certain living processes, serving the plant itself rather than a human observer. This is still an idea whose specific purpose and practical design I have not worked out. The battery-powered device we made cannot be treated as a test of whether a plant is alive. However, the question made me notice how much I had relied on “Does the light come on?” as my measure of success. If I did the task again, I would pay more attention to the plant itself, as well as making the device work, and ask why I was designing this kind of feedback for it.</p>
+
+    <!-- Optional image: a sketch of a switch from the plant’s perspective, to be added only when completed. -->
+  </article>
+</main>
+<footer class="site-footer">
+  <span>Styles adapted from Future Imperfect by <a href="https://html5up.net">HTML5 UP</a>, used under the <a href="https://html5up.net/license">Creative Commons Attribution 3.0 license</a>.</span>
+</footer>
+<script>
+  const header = document.querySelector('.site-header');
+  const menuButton = document.querySelector('.menu-toggle');
+  const navigation = document.querySelector('.site-nav');
+
+  function setMenuOpen(open) {
+    header.classList.toggle('menu-open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+  }
+
+  menuButton.addEventListener('click', function () {
+    setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+  });
+
+  navigation.addEventListener('click', function (event) {
+    if (event.target.closest('a')) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
+
+  document.addEventListener('click', function (event) {
+    if (!header.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+
+  window.matchMedia('(max-width: 768px)').addEventListener('change', function () {
+    setMenuOpen(false);
+  });
+</script>
+</body>
+</html>
