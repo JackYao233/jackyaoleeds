@@ -3767,11 +3767,13 @@ main > section, main > article {
   background: var(--surface-background);
 }
 
-main > article > p:last-child {
+main > article > p:last-child,
+.reflection-list > article > p:last-child {
   margin-bottom: 0;
 }
 
 main > article > p:last-child > a,
+.reflection-list > article > p:last-child > a,
 #reflections > p:last-child > a,
 .about-section > div > p:last-child > a,
 .photography-preview > div > p:last-child > a {
@@ -3786,6 +3788,7 @@ main > article > p:last-child > a,
 }
 
 main > article > p:last-child > a:hover,
+.reflection-list > article > p:last-child > a:hover,
 #reflections > p:last-child > a:hover,
 .about-section > div > p:last-child > a:hover,
 .photography-preview > div > p:last-child > a:hover {
@@ -4150,5 +4153,35 @@ strong, b, h4, h5, h6 {
   .site-header h1 {
     font-size: clamp(12px, 3.5vw, 20px);
     letter-spacing: 0.12em;
+  }
+}
+
+/* Reflections index: weekly cards nested inside the collection panel. */
+.reflections-collection > .reflection-list {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.reflection-list > article {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--border-color);
+  background: var(--muted-background);
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 600px) {
+  main > .reflections-collection {
+    padding: 24px 16px;
+  }
+
+  .reflections-collection > .reflection-list {
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .reflection-list > article {
+    padding: 20px 16px;
   }
 }
